@@ -1,0 +1,6 @@
+{
+  "name": "il Pane — Пекарня, Піцерія та Делікатеси в Ірпені",
+  "description": "Свіжа випічка на заквасці, неаполітанська піца та італійські делікатеси в Ірпені (вул. Університетська, 2ф/4) зі швидким онлайн-замовленням.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

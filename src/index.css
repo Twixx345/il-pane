@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  :root {
+    --ease-artisan: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+    --accent-plum: #7C3AED;
+    --accent-violet: #8B5CF6;
+    --accent-lavender: #C4B5FD;
+    --accent-terracotta: #E0633E;
+  }
+
+  html,
+  body {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #221A16;
+    color: #F5EFE6;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.violet-glass-badge {
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #C4B5FD;
+}
+
+.violet-glass-badge:hover {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(196, 181, 253, 0.55);
+  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.25);
+}
+
+.violet-terracotta-gradient {
+  background: linear-gradient(135deg, #7C3AED, #E0633E);
+}
+
+.card-violet-hover:hover {
+  border-color: rgba(167, 139, 250, 0.42);
+  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.25), 0 22px 38px -16px rgba(0, 0, 0, 0.65);
+}
+
+.active-violet-glow {
+  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.25);
+}
+
+@keyframes cartBounce {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.22) translateY(-2px);
+  }
+  60% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes controlMorph {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introCurtainLift {
+  0%,
+  42% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes introLogoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes headerSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroImageZoomOut {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroCascadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.32);
+  }
+  65% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0) rotate(1.6deg);
+  }
+}
+
+@keyframes violetWashIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-cart-bounce {
+  animation: cartBounce 420ms var(--ease-artisan);
+}
+
+.animate-heart-pop {
+  animation: heartPop 380ms var(--ease-artisan);
+}
+
+.animate-control-morph {
+  animation: controlMorph 220ms var(--ease-artisan);
+}
+
+.animate-intro-curtain {
+  animation: introCurtainLift 820ms var(--ease-entrance) both;
+}
+
+.animate-intro-logo {
+  animation: introLogoIn 420ms var(--ease-entrance) both;
+}
+
+.animate-header-enter {
+  animation: headerSlideDown 620ms var(--ease-entrance) 260ms both;
+}
+
+.animate-hero-bg {
+  animation: heroImageZoomOut 1400ms var(--ease-entrance) both;
+}
+
+.animate-hero-cascade {
+  animation: heroCascadeIn 580ms var(--ease-entrance) both;
+}
+
+.animate-page-enter {
+  animation: pageEnter 340ms var(--ease-entrance) both;
+}
+
+.animate-gentle-sway {
+  animation: gentleSway 9.5s ease-in-out infinite;
+}
+
+.animate-gentle-sway-slow {
+  animation: gentleSway 11.5s ease-in-out infinite reverse;
+}
+
+.animate-violet-wash {
+  animation: violetWashIn 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-intro-curtain {
+    display: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide horizontal scrollbar for mobile category tabs while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
